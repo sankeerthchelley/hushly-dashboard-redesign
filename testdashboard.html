@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hushly - Dashboard</title>
+//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{--h-blue:#307FE2;--h-navy:#1D252D;--h-green:#97D700;--h-yellow:#FFC600;--h-surface:#F4F6F9;--h-border:#E3E8EF;--h-text:#1D252D;--h-muted:#6B7A8D;--h-sidebar-w:240px;--h-header-h:54px}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--h-surface)!important;color:var(--h-text)!important;font-family:Poppins,Arial,sans-serif!important;font-size:14px!important;min-height:100vh}a{text-decoration:none!important}ul{list-style:none!important}header.main-header{position:fixed!important;top:0!important;left:0!important;right:0!important;height:var(--h-header-h)!important;display:flex!important;align-items:center!important;background:#fff!important;border-bottom:1px solid var(--h-border)!important;z-index:1000!important}header.main-header a.logo{display:flex!important;align-items:center!important;width:var(--h-sidebar-w)!important;height:var(--h-header-h)!important;background:var(--h-blue)!important;padding:0 22px!important;font-weight:700!important;color:#fff!important}header.main-header a.logo .logo-lg{display:flex!important}nav.navbar{display:flex!important;flex:1!important;padding:0 20px!important;align-items:center!important}button#sidebarToggleBtn{display:flex!important;flex-direction:column!important;gap:4px!important;width:36px!important;height:36px!important;border-radius:6px!important;border:none!important;background:0 0!important;cursor:pointer!important;margin-right:16px!important}.icon-bar{display:block!important;width:18px!important;height:1.5px!important;background:var(--h-muted)!important;border-radius:2px!important}.navbar-custom-menu{display:flex!important;margin-left:auto!important}li#userMenuTrigger{position:relative!important}a#profile-menu{display:flex!important;gap:8px!important;padding:6px 14px!important;border-radius:20px!important;font-size:13px!important;font-weight:600!important;cursor:pointer!important;align-items:center}a#profile-menu::before{content:'SC';display:flex!important;width:28px;height:28px;border-radius:50%;background:var(--h-blue);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center}.caret{display:inline-block!important;width:0!important;height:0!important;border-left:4px solid transparent!important;border-right:4px solid transparent!important;border-top:4px solid var(--h-muted)!important}ul#user-menu{display:none!important;position:absolute!important;top:calc(100% + 8px)!important;right:0!important;min-width:220px!important;background:#fff!important;border:1px solid var(--h-border)!important;border-radius:10px!important;box-shadow:0 8px 32px rgba(0,0,0,.12)!important;z-index:2000!important;padding:6px 0!important}ul#user-menu.open{display:block!important}ul#user-menu li.user-header{padding:14px 18px!important;background:#EEF1F5!important;border-bottom:1px solid var(--h-border)!important}ul#user-menu li a{display:flex!important;padding:9px 18px!important;font-size:13px!important}aside.main-sidebar{position:fixed!important;top:var(--h-header-h)!important;left:0!important;width:var(--h-sidebar-w)!important;height:calc(100vh - var(--h-header-h))!important;background:var(--h-navy)!important;overflow-y:auto!important;z-index:900!important}ul.sidebar-menu{padding:12px 0!important}ul.sidebar-menu>li>a{display:flex!important;gap:10px!important;padding:10px 18px!important;font-size:13px!important;font-weight:500!important;color:rgba(255,255,255,.65)!important;border-left:2px solid transparent!important;align-items:center}ul.sidebar-menu>li>a i{width:18px;text-align:center}ul.sidebar-menu>li>a:hover{background:rgba(255,255,255,.06)!important;color:rgba(255,255,255,.95)!important}ul.sidebar-menu>li.active>a{background:rgba(48,127,226,.14)!important;color:#fff!important;border-left-color:var(--h-blue)!important}.content-wrapper{margin-left:var(--h-sidebar-w)!important;margin-top:var(--h-header-h)!important;padding:24px!important;min-height:calc(100vh - var(--h-header-h))!important}#dashBoardNumbersAjaxRegion{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:20px!important;margin-bottom:24px!important}.kpi-card{background:#fff!important;border-radius:10px!important;padding:20px!important;box-shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05)!important;border-top:3px solid var(--h-blue)!important}.kpi-card:nth-child(2){border-top-color:var(--h-green)!important}.kpi-card:nth-child(3){border-top-color:var(--h-yellow)!important}.kpi-label{font-size:11px!important;font-weight:600!important;color:var(--h-muted)!important;text-transform:uppercase!important;margin-bottom:8px!important}.kpi-value{font-size:32px!important;font-weight:700!important;margin-bottom:6px!important}.kpi-change{font-size:12px!important;color:var(--h-green)!important}.contentPanel{background:#fff!important;border-radius:10px!important;padding:24px!important;box-shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05)!important;margin-bottom:24px!important}#recent-leadsAjaxRegion>div,#recentItemsAjaxRegion>div{background:#fff!important;border-radius:10px!important;padding:24px!important;box-shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05)!important}h3{font-weight:600!important;margin-bottom:16px!important}table{width:100%!important;border-collapse:collapse!important}th{text-align:left!important;font-size:11px!important;font-weight:600!important;color:var(--h-muted)!important;text-transform:uppercase!important;padding:12px!important;border-bottom:2px solid var(--h-border)!important}td{padding:12px!important;border-bottom:1px solid var(--h-border)!important;font-size:13px!important}tbody tr:hover{background:#f9f9f9}#footer{background:#fff!important;border-top:1px solid var(--h-border)!important;padding:20px!important;text-align:center!important;font-size:12px!important;color:var(--h-muted)!important;margin-top:40px!important}
+</style>
+</head>
+<body>
+<header class="main-header">
+<a href="https://app.hushly.com/" class="logo"><span class="logo-lg">Hushly</span></a>
+<nav class="navbar navbar-static-top">
+<button id="sidebarToggleBtn"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+<div class="navbar-custom-menu">
+<ul class="nav navbar-nav">
+>
+<a id="profile-menu">Sankeerth Chelley <span class="caret"></span></a>
+<ul id="user-menu">
+><p>Sankeerth Chelley</p><p class="user-email">chelley.sankeerth@gmail.com</p><p>Gapvak Solutions</p></li>
+><a href="#"><i class="fa fa-user"></i> User Settings</a></li>
+><a href="#"><i class="fa fa-sign-out"></i> Logout</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<aside class="main-sidebar">
+<section class="sidebar">
+<ul class="sidebar-menu">
+><a href="#"><i class="fa-solid fa-house"></i> Home</a></li>
+><a href="#"><i class="fa-solid fa-layer-group"></i> Hubs</a></li>
+><a href="#">Widgets</a></li>
+><a href="#">Folders</a></li>
+><a href="#">Segments</a></li>
+><a href="#"><i class="fa-solid fa-users"></i> Leads</a></li>
+</ul>
+</section>
+</aside>
+<div class="content-wrapper">
+<section class="content">
+<div id="dashboard" class="page-dashboard">
+<div id="dashBoardNumbersAjaxRegion">
+<div class="kpi-card"><div class="kpi-label">Total Leads</div><div class="kpi-value">4,821</div><div class="kpi-change">+12% THIS MONTH</div></div>
+<div class="kpi-card"><div class="kpi-label">Hubs Active</div><div class="kpi-value">38</div><div class="kpi-change">2 UPDATED TODAY</div></div>
+<div class="kpi-card"><div class="kpi-label">Conversions</div><div class="kpi-value">1,042</div><div class="kpi-change">+8% VS LAST MONTH</div></div>
+<div class="kpi-card"><div class="kpi-label">Avg. Engagement</div><div class="kpi-value">3m 14s</div><div class="kpi-change">+0:22 VS LAST MONTH</div></div>
+</div>
+<div class="contentPanel"><h3>Conversion Trends</h3><div id="home-chart" style="height:250px;background:#f4f6f9;border-radius:8px"></div></div>
+<div id="recent-leadsAjaxRegion"><div><h3>Recent Leads</h3><table><thead><tr><th>NAME</th><th>EMAIL</th><th>COMPANY</th><th>HUB</th><th>DATE</th><th>STATUS</th></tr></thead><tbody><tr><td>Marcus Webb</td><td>m.webb@acme.io</td><td>Acme Corp</td><td>2025 Demand Gen Hub</td><td>Apr 6, 2026</td><td><span style="background:#97D700;color:#fff;padding:4px 8px;border-radius:4px;font-size:11px">New</span></td></tr><tr><td>Priya Nair</td><td>p.nair@stratford.com</td><td>Stratford Partners</td><td>ABM Playbook Q1</td><td>Apr 6, 2026</td><td><span style="background:#307FE2;color:#fff;padding:4px 8px;border-radius:4px;font-size:11px">Engaged</span></td></tr><tr><td>Daniel Torres</td><td>d.torres@lightspeed.co</td><td>Lightspeed Inc</td><td>Partner Solutions Hub</td><td>Apr 5, 2026</td><td><span style="background:#FFC600;color:#1D252D;padding:4px 8px;border-radius:4px;font-size:11px">Warm</span></td></tr><tr><td>Sarah Kim</td><td>s.kim@vortex.ai</td><td>Vortex AI</td><td>Resource Center Widget</td><td>Apr 5, 2026</td><td><span style="background:#97D700;color:#fff;padding:4px 8px;border-radius:4px;font-size:11px">New</span></td></tr><tr><td>James O'Brien</td><td>j.obrien@novalabs.com</td><td>Nova Labs</td><td>Intent Widget</td><td>Apr 4, 2026</td><td><span style="background:#307FE2;color:#fff;padding:4px 8px;border-radius:4px;font-size:11px">Subscribed</span></td></tr></tbody></table></div></div>
+</div>
+</section>
+</div>
+<footer id="footer" class="main-footer"><div id="footercontent"><div id="footercopyright">© 2026 <a href="https://hushly.com/">Hushly</a>. All rights reserved.</div></div></footer>
+<script>
+document.getElementById('userMenuTrigger').addEventListener('click',function(){document.getElementById('user-menu').classList.toggle('open')});
+document.getElementById('sidebarToggleBtn').addEventListener('click',function(){alert('Sidebar toggle clicked')});
+</script>
+</body>
+</html>
